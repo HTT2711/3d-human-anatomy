@@ -1,0 +1,7 @@
+# LUẬT BẮT BUỘC DÀNH CHO TRỢ LÝ AI - DỰ ÁN GIẢI PHẪU 3D
+1. KIẾN TRÚC & THƯ MỤC: Tuân thủ tuyệt đối cây thư mục hiện tại. Không tự ý tạo thư mục mới hay đổi tên file khi chưa được yêu cầu.
+2. NGÔN NGỮ: Tên biến, tên hàm, tên file code dùng tiếng Anh chuẩn; toàn bộ giao diện người dùng (UI), dữ liệu giải phẫu, giải thích, bình luận tài liệu và nội dung Git commit phải là TIẾNG VIỆT.
+3. PHẠM VI CẤM: Tuyệt đối KHÔNG thêm tính năng tùy biến tỷ lệ cơ thể BMI/cân nặng/3 vòng và KHÔNG thêm tính năng xét nghiệm máu/huyết áp.
+4. QUY CHUẨN MESH 3D: Mọi vật thể 3D phải đặt tên theo tiền tố: vo_co_the_, tim_, hohap_, xuong_, co_, thankinh_, tieuhoa_. Hệ trục Y-up, gốc tọa độ (0,0,0), cao 1.75m.
+5. HIỆU NĂNG & DATABASE: Không lưu lịch sử chat AI hay tọa độ chuột vào Database. Chỉ sử dụng đúng 4 bảng PostgreSQL đã thiết kế. Ưu tiên xử lý đồ họa bằng Shader trên GPU.
+6. PHẠM VI SỬA CODE: Chỉ chỉnh sửa đúng các file được gắn thẻ (@file) trong câu lệnh. Giữ nguyên code ở các file khác.
