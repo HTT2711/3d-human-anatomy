@@ -1,0 +1,72 @@
+// Định nghĩa đúng 4 bảng PostgreSQL siêu gọn (< 5MB) theo Phần 3 kiến trúc dự án
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PhanLoaiKichBan {
+  TU_THE
+  BAI_TAP
+  SO_CUU
+}
+
+// Bảng 1: 6 dòng tương ứng 6 tệp .glb trên Cloudflare R2 / Local
+model CumMoHinh3D {
+  ma_cum         String           @id @db.VarChar(64)
+  ten_hien_thi   String           @db.VarChar(128)
+  url_glb        String           @db.VarChar(512)
+  do_mo_mac_dinh Float            @default(1.0)
+  thu_tu_tai     Int              @default(0)
+  kich_hoat      Boolean          @default(true)
+  bo_phan        BoPhanGiaiPhau[]
+
+  @@map("cum_mo_hinh_3d")
+}
+
+// Bảng 2: Cây tự tham chiếu cho toàn bộ 7 hệ cơ quan (cột ma_mesh_3d khớp 100% Blender)
+model BoPhanGiaiPhau {
+  ma_bo_phan String           @id @db.VarChar(64)
+  ma_cum     String           @db.VarChar(64)
+  ma_cha     String?          @db.VarChar(64)
+  ma_mesh_3d String           @unique @db.VarChar(128)
+  ten_vi     String           @db.VarChar(255)
+  ten_latin  String           @db.VarChar(255)
+  mo_ta      String           @db.Text
+  goc_camera Json?
+
+  cum        CumMoHinh3D      @relation(fields: [ma_cum], references: [ma_cum])
+  cha        BoPhanGiaiPhau?  @relation("CayGiaiPhau", fields: [ma_cha], references: [ma_bo_phan])
+  con        BoPhanGiaiPhau[] @relation("CayGiaiPhau")
+
+  @@index([ma_cum])
+  @@index([ma_cha])
+  @@map("bo_phan_giai_phau")
+}
+
+// Bảng 3: Bản đồ điểm đau tương tác (mảng JSONB lưu các cơ quan bên dưới)
+model BanDoDiemDau {
+  ma_vung                 String @id @db.VarChar(64)
+  ten_vung                String @db.VarChar(255)
+  toa_do_xyz              Json
+  danh_sach_mesh_ben_duoi Json
+  nguyen_nhan             String @db.Text
+  loi_khuyen              String @db.Text
+
+  @@map("ban_do_diem_dau")
+}
+
+// Bảng 4: Kịch bản mô phỏng tư thế, bài tập và sơ cứu
+model KichBanMoPhong {
+  ma_kich_ban   String          @id @db.VarChar(64)
+  phan_loai     PhanLoaiKichBan
+  tieu_de       String          @db.VarChar(255)
+  ten_animation String          @db.VarChar(128)
+  danh_sach_buoc Json
+
+  @@map("kich_ban_mo_phong")
+}

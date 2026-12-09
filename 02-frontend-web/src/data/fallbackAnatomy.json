@@ -1,0 +1,17 @@
+{
+  "anatomyParts": [
+    {
+      "ma_bo_phan": "bp_vo_co_the_chinh",
+      "ma_cum": "vo_co_the",
+      "ma_cha": null,
+      "ma_mesh_3d": "vo_co_the_than_hinh",
+      "ten_vi": "Vỏ cơ thể người (Chuẩn 1.75m)",
+      "ten_latin": "Corpus Humanum",
+      "mo_ta": "Lớp vỏ giải phẫu bên ngoài dựng theo tỷ lệ nhân trắc học chuẩn 1.75m, hiển thị bằng hiệu ứng kính mờ Hologram để quan sát các hệ cơ quan bên trong.",
+      "goc_camera": {
+        "position": [0, 1.15, 2.6],
+        "target": [0, 0.95, 0]
+      }
+    }
+  ]
+}

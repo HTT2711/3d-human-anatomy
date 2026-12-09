@@ -3,7 +3,8 @@
 *.blend1
 *.blend2
 
-# Exported .glb models (lưu trên Cloudflare R2, chỉ copy cục bộ để test)
+# Exported & temporary .glb models (lưu trên Cloudflare R2, chỉ copy cục bộ để test)
+01-blender-pipeline/source-blend/*.glb
 01-blender-pipeline/exported-models/*.glb
 02-frontend-web/public/models/*.glb
 
@@ -12,6 +13,7 @@ node_modules/
 dist/
 build/
 .vite/
+*.tsbuildinfo
 
 # Environment variables & secrets
 .env
