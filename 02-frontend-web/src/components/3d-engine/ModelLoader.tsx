@@ -64,6 +64,11 @@ function ClusterModel({ cluster, url, opacity }: ClusterMeshProps) {
     if (hologramMat) {
       hologramMat.uniforms.uTime.value = state.clock.elapsedTime;
       hologramMat.uniforms.uOpacity.value = opacity;
+      const shouldWriteDepth = opacity >= 0.95;
+      if (hologramMat.depthWrite !== shouldWriteDepth) {
+        hologramMat.depthWrite = shouldWriteDepth;
+        hologramMat.needsUpdate = true;
+      }
     }
 
     if (names.length > 0) {

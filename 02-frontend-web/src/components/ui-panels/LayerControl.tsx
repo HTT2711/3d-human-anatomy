@@ -89,7 +89,7 @@ export function LayerControl() {
                   </span>
                   <input
                     type="range"
-                    min={0.1}
+                    min={0}
                     max={1}
                     step={0.05}
                     value={state.opacity}

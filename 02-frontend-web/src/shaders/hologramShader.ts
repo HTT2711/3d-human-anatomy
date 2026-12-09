@@ -1,14 +1,15 @@
 import * as THREE from "three";
 
 /**
- * GLSL Shader kính mờ Hologram cho vỏ cơ thể (dung lượng 0 KB texture, chạy 100% trên GPU).
- * Hiệu ứng Fresnel viền sáng + dải quét sinh học nhẹ nhàng.
+ * GLSL Shader chuyển mượt giữa tượng giải phẫu đặc 3D (khi độ mờ ~100%)
+ * và kính mờ Hologram xuyên thấu (khi độ mờ thấp).
  */
 export function createHologramMaterial(opacity = 0.45): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     uniforms: {
       uTime: { value: 0 },
       uOpacity: { value: opacity },
+      uColorSolid: { value: new THREE.Color("#cbd5e1") },
       uColorCore: { value: new THREE.Color("#0ea5e9") },
       uColorRim: { value: new THREE.Color("#67e8f9") },
     },
@@ -28,6 +29,7 @@ export function createHologramMaterial(opacity = 0.45): THREE.ShaderMaterial {
     fragmentShader: /* glsl */ `
       uniform float uTime;
       uniform float uOpacity;
+      uniform vec3 uColorSolid;
       uniform vec3 uColorCore;
       uniform vec3 uColorRim;
 
@@ -36,21 +38,31 @@ export function createHologramMaterial(opacity = 0.45): THREE.ShaderMaterial {
       varying vec3 vWorldPos;
 
       void main() {
-        // Hiệu ứng Fresnel tạo viền kính mờ giải phẫu
-        float ndotv = clamp(dot(normalize(vNormalWorld), normalize(vViewDir)), 0.0, 1.0);
+        vec3 n = normalize(vNormalWorld);
+        vec3 v = normalize(vViewDir);
+        float ndotv = clamp(dot(n, v), 0.0, 1.0);
         float fresnel = pow(1.0 - ndotv, 2.2);
 
-        // Đường quét sinh học ngang nhẹ nhàng chạy dọc chiều cao 1.75m
-        float scanline = 0.92 + 0.08 * sin(vWorldPos.y * 42.0 - uTime * 2.2);
+        // Ánh sáng studio 3 chiều giúp khối cơ, mắt, mũi nổi rõ khi ở chế độ đặc
+        vec3 keyLight = normalize(vec3(0.5, 0.7, 0.8));
+        vec3 fillLight = normalize(vec3(-0.6, 0.2, 0.4));
+        float diff = 0.32 + 0.55 * max(dot(n, keyLight), 0.0) + 0.22 * max(dot(n, fillLight), 0.0);
 
-        vec3 color = mix(uColorCore, uColorRim, fresnel) * scanline;
-        float alpha = clamp((0.18 + fresnel * 0.82) * uOpacity, 0.0, 1.0);
+        float solidMix = smoothstep(0.65, 0.98, uOpacity);
+        float scanline = mix(0.92 + 0.08 * sin(vWorldPos.y * 42.0 - uTime * 2.2), 1.0, solidMix);
 
-        gl_FragColor = vec4(color, alpha);
+        vec3 holoColor = mix(uColorCore, uColorRim, fresnel) * (0.55 + 0.45 * diff);
+        vec3 solidColor = uColorSolid * diff;
+        vec3 finalColor = mix(holoColor, solidColor, solidMix) * scanline;
+
+        float holoAlpha = (0.18 + fresnel * 0.82) * uOpacity;
+        float finalAlpha = clamp(mix(holoAlpha, uOpacity, solidMix), 0.0, 1.0);
+
+        gl_FragColor = vec4(finalColor, finalAlpha);
       }
     `,
     transparent: true,
-    depthWrite: false,
+    depthWrite: opacity >= 0.95,
     side: THREE.FrontSide,
     blending: THREE.NormalBlending,
   });
