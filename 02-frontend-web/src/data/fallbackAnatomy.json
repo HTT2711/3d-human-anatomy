@@ -7,11 +7,104 @@
       "ma_mesh_3d": "vo_co_the_than_hinh",
       "ten_vi": "Vỏ cơ thể người (Chuẩn 1.75m)",
       "ten_latin": "Corpus Humanum",
-      "mo_ta": "Lớp vỏ giải phẫu bên ngoài dựng theo tỷ lệ nhân trắc học chuẩn 1.75m, hiển thị bằng hiệu ứng kính mờ Hologram để quan sát các hệ cơ quan bên trong.",
-      "goc_camera": {
-        "position": [0, 1.15, 2.6],
-        "target": [0, 0.95, 0]
-      }
+      "mo_ta": "Lớp vỏ giải phẫu bên ngoài dựng theo tỷ lệ nhân trắc học chuẩn 1.75m, chuyển mượt giữa chế độ đặc 3D và kính mờ Hologram.",
+      "goc_camera": { "position": [0, 1.15, 2.55], "target": [0, 0.92, 0] }
+    },
+    {
+      "ma_bo_phan": "bp_tim_buong_tim",
+      "ma_cum": "tim_phoi",
+      "ma_cha": null,
+      "ma_mesh_3d": "tim_buong_tim",
+      "ten_vi": "Tim (4 buồng)",
+      "ten_latin": "Cor",
+      "mo_ta": "Cơ quan trung tâm hệ tuần hoàn gồm 2 tâm nhĩ và 2 tâm thất, co bóp nhịp nhàng ~72 lần/phút bơm máu giàu oxy đi nuôi toàn cơ thể.",
+      "goc_camera": { "position": [0.15, 1.32, 0.72], "target": [0.02, 1.30, -0.02] }
+    },
+    {
+      "ma_bo_phan": "bp_tim_dong_mach_chu",
+      "ma_cum": "tim_phoi",
+      "ma_cha": "bp_tim_buong_tim",
+      "ma_mesh_3d": "tim_dong_mach_chu",
+      "ten_vi": "Động mạch chủ",
+      "ten_latin": "Aorta",
+      "mo_ta": "Động mạch lớn nhất cơ thể xuất phát từ tâm thất trái, uốn cong thành quai động mạch chủ để phân phối máu giàu oxy.",
+      "goc_camera": { "position": [0.18, 1.36, 0.68], "target": [0.01, 1.34, 0] }
+    },
+    {
+      "ma_bo_phan": "bp_tim_tinh_mach_chu",
+      "ma_cum": "tim_phoi",
+      "ma_cha": "bp_tim_buong_tim",
+      "ma_mesh_3d": "tim_tinh_mach_chu",
+      "ten_vi": "Tĩnh mạch chủ trên",
+      "ten_latin": "Vena Cava Superior",
+      "mo_ta": "Tĩnh mạch lớn dẫn máu nghèo oxy từ phần trên cơ thể (đầu, cổ, hai tay) trở về tâm nhĩ phải.",
+      "goc_camera": { "position": [-0.15, 1.36, 0.68], "target": [-0.01, 1.35, 0] }
+    },
+    {
+      "ma_bo_phan": "bp_hohap_phoi_trai",
+      "ma_cum": "tim_phoi",
+      "ma_cha": null,
+      "ma_mesh_3d": "hohap_phoi_trai",
+      "ten_vi": "Phổi trái",
+      "ten_latin": "Pulmo Sinister",
+      "mo_ta": "Gồm 2 thùy (trên và dưới) và có khuyết tim ôm sát quả tim, thực hiện trao đổi khí O2 và CO2 tại hàng triệu phế nang.",
+      "goc_camera": { "position": [0.28, 1.34, 0.85], "target": [0.04, 1.32, 0] }
+    },
+    {
+      "ma_bo_phan": "bp_hohap_phoi_phai",
+      "ma_cum": "tim_phoi",
+      "ma_cha": null,
+      "ma_mesh_3d": "hohap_phoi_phai",
+      "ten_vi": "Phổi phải",
+      "ten_latin": "Pulmo Dexter",
+      "mo_ta": "Gồm 3 thùy (trên, giữa, dưới), kích thước lớn hơn phổi trái một chút để bù cho vị trí tim nằm lệch trái.",
+      "goc_camera": { "position": [-0.28, 1.34, 0.85], "target": [-0.04, 1.32, 0] }
+    },
+    {
+      "ma_bo_phan": "bp_hohap_khi_quan",
+      "ma_cum": "tim_phoi",
+      "ma_cha": null,
+      "ma_mesh_3d": "hohap_khi_quan",
+      "ten_vi": "Khí quản & Phế quản",
+      "ten_latin": "Trachea et Bronchi",
+      "mo_ta": "Ống dẫn khí có các vòng sụn chữ C giữ đường thở luôn mở, chia nhánh vào phổi trái và phổi phải.",
+      "goc_camera": { "position": [0, 1.42, 0.72], "target": [0, 1.40, 0] }
+    },
+    {
+      "ma_bo_phan": "bp_hohap_co_hoanh",
+      "ma_cum": "tim_phoi",
+      "ma_cha": null,
+      "ma_mesh_3d": "hohap_co_hoanh",
+      "ten_vi": "Cơ hoành",
+      "ten_latin": "Diaphragma",
+      "mo_ta": "Cơ hô hấp chính dạng vòm ngăn cách khoang ngực và ổ bụng; hạ xuống khi hít vào và đẩy lên khi thở ra.",
+      "goc_camera": { "position": [0, 1.24, 0.82], "target": [0, 1.21, 0] }
+    }
+  ],
+  "firstAidScenarios": [
+    {
+      "ma_kich_ban": "sc_cpr",
+      "phan_loai": "SO_CUU",
+      "tieu_de": "Ép tim ngoài lồng ngực (CPR)",
+      "ten_animation": "cpr",
+      "danh_sach_buoc": [
+        "Kiểm tra phản ứng và nhịp thở trong 10 giây; gọi cấp cứu 115 ngay nếu nạn nhân bất tỉnh.",
+        "Đặt gót bàn tay vào chính giữa nửa dưới xương ức (ngang đường nối hai núm vú), tay kia đan chồng lên.",
+        "Duỗi thẳng khuỷu tay, ấn sâu 5–6 cm theo phương thẳng đứng với tần số 100–120 lần/phút.",
+        "Để lồng ngực nở hoàn toàn sau mỗi lần ép để tim kịp hút máu về trước nhịp ép tiếp theo."
+      ]
+    },
+    {
+      "ma_kich_ban": "sc_heimlich",
+      "phan_loai": "SO_CUU",
+      "tieu_de": "Nghiệm pháp Heimlich (Hóc dị vật)",
+      "ten_animation": "heimlich",
+      "danh_sach_buoc": [
+        "Đứng phía sau nạn nhân, vòng hai tay qua eo khi nạn nhân không thể ho hoặc nói được.",
+        "Nắm một bàn tay lại, đặt mặt ngón cái áp vào vùng thượng vị (trên rốn, dưới mũi xương ức).",
+        "Tay còn lại ôm lấy nắm đấm, giật mạnh theo hướng vào trong và chếch lên trên (hình chữ J).",
+        "Lặp lại động tác dứt khoát để đẩy cơ hoành ép khí từ phổi bật dị vật ra khỏi khí quản."
+      ]
     }
   ]
 }

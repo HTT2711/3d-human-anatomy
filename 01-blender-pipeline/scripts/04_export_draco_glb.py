@@ -65,6 +65,8 @@ def export_cluster(filename, prefixes):
         export_yup=True,
         export_apply=False,
         export_animations=True,
+        export_image_format="JPEG",
+        export_jpeg_quality=85,
         export_draco_mesh_compression_enable=True,
         export_draco_mesh_compression_level=6,
     )

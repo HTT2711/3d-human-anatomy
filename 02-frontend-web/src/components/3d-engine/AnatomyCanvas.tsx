@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Grid, OrbitControls } from "@react-three/drei";
+import { Environment, Grid } from "@react-three/drei";
+import { CameraController } from "./CameraController";
 import { ModelLoader } from "./ModelLoader";
 import { useAnatomyStore } from "../../store/useAnatomyStore";
 
@@ -13,10 +14,7 @@ function FpsTracker() {
     frames.current += 1;
     const now = performance.now();
     if (now - lastTime.current >= 500) {
-      const currentFps = Math.round(
-        (frames.current * 1000) / (now - lastTime.current)
-      );
-      setFps(currentFps);
+      setFps(Math.round((frames.current * 1000) / (now - lastTime.current)));
       frames.current = 0;
       lastTime.current = now;
     }
@@ -37,13 +35,11 @@ export function AnatomyCanvas() {
       >
         <color attach="background" args={["#020617"]} />
 
-        {/* Ánh sáng Studio IBL có sẵn, không tốn dung lượng texture */}
-        <ambientLight intensity={0.45} />
-        <directionalLight position={[3, 4, 3]} intensity={1.1} color="#e0f2fe" />
-        <directionalLight position={[-3, 2, -2]} intensity={0.6} color="#38bdf8" />
+        <ambientLight intensity={0.5} />
+        <directionalLight position={[3, 4, 3]} intensity={1.2} color="#f8fafc" />
+        <directionalLight position={[-3, 2, -2]} intensity={0.65} color="#38bdf8" />
         <Environment preset="studio" />
 
-        {/* Lưới mặt sàn chuẩn gốc tọa độ (0,0,0) */}
         <Grid
           position={[0, 0, 0]}
           args={[8, 8]}
@@ -59,15 +55,7 @@ export function AnatomyCanvas() {
 
         <ModelLoader />
         <FpsTracker />
-
-        <OrbitControls
-          target={[0, 0.92, 0]}
-          enableDamping
-          dampingFactor={0.08}
-          minDistance={0.8}
-          maxDistance={5.5}
-          maxPolarAngle={Math.PI * 0.52}
-        />
+        <CameraController />
       </Canvas>
     </div>
   );

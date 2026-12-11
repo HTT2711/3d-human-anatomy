@@ -30,7 +30,7 @@ export const MODEL_CLUSTERS: ModelClusterConfig[] = [
     file_name: "tim_phoi.glb",
     do_mo_mac_dinh: 1.0,
     thu_tu_tai: 1,
-    kich_hoat_mac_dinh: false,
+    kich_hoat_mac_dinh: true,
     giai_doan: 1,
   },
   {
